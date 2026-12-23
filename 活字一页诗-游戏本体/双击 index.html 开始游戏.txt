@@ -1,0 +1,2 @@
+双击 index.html，用 Edge 或 Chrome 打开，就是游戏（不需要联网）。
+如果双击出来是代码，右键 → 打开方式 → Microsoft Edge。

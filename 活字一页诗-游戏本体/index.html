@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>活字·一页诗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<div id="app">
+
+  <!-- 扉页 -->
+  <section class="screen screen--intro active" id="s-intro">
+    <div class="intro-plate">
+      <span class="intro-seal" aria-hidden="true">活字</span>
+      <h1 class="brand"><span>活</span><span>字</span><i>·</i><span>一</span><span>页</span><span>诗</span></h1>
+      <p class="brand-sub">拣字　排版　上墨　刷印</p>
+      <p class="brand-sub2">印一版宋人的书</p>
+      <div class="actions">
+        <button class="btn btn--zhu btn--lg" id="btn-start">开　印</button>
+        <button class="btn" id="btn-guide">玩　法</button>
+        <button class="btn btn--ghost" id="btn-quit">退　出</button>
+      </div>
+      <p class="intro-note">断网可玩 · 无外部依赖 · 音效实时合成</p>
+    </div>
+    <p class="credit">《人工智能与数字创作》期末作业　李媛希　2026123050</p>
+  </section>
+
+  <!-- 玩法 -->
+  <section class="screen screen--guide" id="s-guide">
+    <div class="guide-card">
+      <p class="kicker">玩　法</p>
+      <h2 class="h2">一版书的四步</h2>
+      <p class="guide-lead">宋人印书，先拣字、次排版、再上墨、末刷印。此处依的是毕昇《梦溪笔谈》所记的活字，与王祯《农书》里的转轮排字盘。</p>
+      <ol class="steps">
+        <li>
+          <span class="step-no">一</span>
+          <div><b>拣　字</b><span>拖动轮盘转起来，点一枚字模取在手上。字盘按韵分格，一时找不到，就把轮盘转一转。</span></div>
+        </li>
+        <li>
+          <span class="step-no">二</span>
+          <div><b>排　版</b><span>点字模，再点版框里的空位。竖排，自右向左读。字模入版是反的，这是凸版的正理。</span></div>
+        </li>
+        <li>
+          <span class="step-no">三</span>
+          <div><b>上　墨</b><span>按住鼠标，顺着界行上下竖刷。横着拖会溢墨糊字，要扣墨色分。</span></div>
+        </li>
+        <li>
+          <span class="step-no">四</span>
+          <div><b>刷　印</b><span>覆纸、揭纸，反字转正，得一页印张。三版诗，限时逐版收紧。</span></div>
+        </li>
+      </ol>
+      <p class="guide-tip">每版分数由准确、整齐、墨色、用时四项合成，满分一百；九十以上为善本，六十以下为废页，废页不可续印。</p>
+      <div class="actions"><button class="btn" id="btn-guide-back">返　回</button></div>
+    </div>
+  </section>
+
+  <!-- 游玩 -->
+  <section class="screen screen--game" id="s-game">
+    <header class="topbar">
+      <div class="tb-side">
+        <span class="badge" id="lv-badge">第一版</span>
+        <span class="poem-title" id="poem-title">—</span>
+      </div>
+      <div class="tb-mid"><span id="hint-text">拣字入版</span></div>
+      <div class="tb-side tb-side--right">
+        <span class="timer" id="timer">0:00</span>
+        <button class="btn btn--ghost btn--sm" id="btn-back">返回扉页</button>
+      </div>
+    </header>
+
+    <main class="work">
+      <section class="tray-panel">
+        <div class="panel-label">字　盘</div>
+        <div class="disc-stage" id="disc-stage">
+          <div class="disc" id="disc"><div class="disc-hub"><span>韵</span></div></div>
+        </div>
+        <div class="disc-ctl">
+          <button class="round" id="rot-l">‹</button>
+          <span>拖动轮盘转字</span>
+          <button class="round" id="rot-r">›</button>
+        </div>
+      </section>
+
+      <section class="frame-panel">
+        <div class="ms-panel">
+          <div class="panel-label">原　稿</div>
+          <div class="ms" id="ms"></div>
+        </div>
+
+        <div class="frame-outer">
+          <div class="frame" id="frame">
+            <div class="board" id="board"></div>
+            <canvas id="ink-canvas"></canvas>
+          </div>
+          <div class="paper-sheet" id="paper"></div>
+          <div class="seal" id="seal"><span>印</span></div>
+        </div>
+
+      </section>
+
+      <div class="ops">
+        <button class="btn btn--sm" id="btn-align" disabled>按　平</button>
+        <button class="btn btn--sm" id="btn-ink" disabled>上　墨</button>
+        <button class="btn btn--sm" id="btn-paper" disabled>覆　纸</button>
+        <button class="btn btn--sm btn--zhu" id="btn-peel" disabled>揭　纸</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- 结算 -->
+  <section class="screen screen--result" id="s-result">
+    <div class="result-card">
+      <div class="r-head">
+        <span class="r-grade" id="r-grade">初印</span>
+        <span class="r-total">总分 <b id="r-total">0</b></span>
+      </div>
+      <div class="r-poem" id="r-poem"></div>
+      <ul class="r-scores" id="r-scores"></ul>
+      <p class="r-say" id="r-say"></p>
+      <div class="actions">
+        <button class="btn" id="btn-again">重印本版</button>
+        <button class="btn btn--zhu" id="btn-next">下一版</button>
+        <button class="btn btn--ghost" id="btn-home">回到扉页</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成书 -->
+  <section class="screen screen--done" id="s-done">
+    <div class="done-card">
+      <p class="kicker">成　书</p>
+      <h2 class="done-h">三版既成</h2>
+      <p class="done-lead">毕昇的泥活字、王祯的木活字，落到你手里，成了三页宋人的诗。</p>
+      <ul class="done-list" id="done-list"></ul>
+      <div class="done-foot">
+        <span class="done-avg">三版均分 <b id="done-avg">0</b></span>
+        <span class="done-grade" id="done-grade">初印</span>
+      </div>
+      <p class="done-tip" id="done-tip">此册共三页，界行如线，可入藏。</p>
+      <p class="credit credit--in">《人工智能与数字创作》期末作业　李媛希　2026123050</p>
+      <div class="actions">
+        <button class="btn btn--zhu" id="btn-restart">再　印　一　回</button>
+        <button class="btn btn--ghost" id="btn-done-home">回　到　扉　页</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 知识卡 -->
+<div class="overlay" id="card-layer">
+  <div class="kcard">
+    <div class="kcard-tag">知　识</div>
+    <h3 id="kcard-title">—</h3>
+    <p id="kcard-body">—</p>
+    <p class="kcard-src" id="kcard-src">—</p>
+    <button class="btn btn--zhu" id="kcard-ok">收　起</button>
+  </div>
+</div>
+
+<!-- 补刻 -->
+<div class="overlay" id="carve-layer">
+  <div class="kcard kcard--carve">
+    <div class="kcard-tag">补　刻</div>
+    <h3>此字字盘里没有</h3>
+    <p>按《梦溪笔谈》的法子现刻一枚：认对字形，草火烧之，瞬息可成。</p>
+    <div class="carve-opts" id="carve-opts"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
